@@ -5,4 +5,3 @@
     - sorting
 
 2. Try constructing a table(map/dictionary) where for each id you store the number of times that it appeard in the file.
-

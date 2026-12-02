@@ -39,9 +39,7 @@ part_1 :: proc(program: string) -> int {
 }
 
 part_2 :: proc(program: string) -> int {
-    for c in program {
-        color_to_count[c] += 1
-    }
+    for c in program do color_to_count[c] += 1
 
     total_distance := 0
     current := 0
@@ -51,9 +49,8 @@ part_2 :: proc(program: string) -> int {
         best_color_distance := 0
 
         for color, count in color_to_count {
-            if (count == 0) {
-                continue;
-            }
+            if (count == 0) do continue;
+
             any_colors_left = true
             distance_to_that_color := get_distance(current, color)
             if distance_to_that_color > best_color_distance {
@@ -62,9 +59,7 @@ part_2 :: proc(program: string) -> int {
             }
         }
 
-        if !any_colors_left {
-            break;
-        }
+        if !any_colors_left do break;
 
         current = color_to_number[best_color]
         total_distance += best_color_distance
@@ -80,8 +75,6 @@ part_2 :: proc(program: string) -> int {
 get_distance :: proc(current: int, command: rune) -> int {
     command_number := color_to_number[command]
     distance := command_number - current
-    if distance <= 0 {
-        distance += 6
-    }
+    if distance <= 0 do distance += 6
     return distance
 }
